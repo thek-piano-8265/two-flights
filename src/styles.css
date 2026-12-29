@@ -1,0 +1,113 @@
+:root {
+  --wall: #e9ede4; --wall2: #dfe5d9; --green: #1f4d3f; --deep: #143329; --orange: #ff6a1a; --ink: #14201b; --soft: #4b5a52; --line: #b9c5b8; --white: #fbfcf9;
+  font-family: 'Public Sans Variable', system-ui, sans-serif; color: var(--ink); background: var(--wall); line-height: 1.5; font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+a { color: var(--green); text-underline-offset: 3px; }
+.brand { font-family: 'Saira Stencil One', sans-serif; font-size: 1.35rem; color: var(--green); text-decoration: none; }
+.lede { font-size: 1.2rem; max-width: 34ch; text-wrap: pretty; }
+.small { font-size: .9rem; color: var(--soft); max-width: 52ch; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.stack { display: grid; gap: .5rem; grid-template-columns: 1fr 1fr; }
+
+button, .button { font: inherit; font-weight: 650; min-height: 46px; padding: .55rem 1rem; border-radius: 4px; border: 1.5px solid var(--green); background: transparent; color: var(--green); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+button:hover:not(:disabled), .button:hover { background: var(--wall2); }
+button.primary { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+button.primary:hover:not(:disabled) { background: #ff7f3b; border-color: #ff7f3b; }
+button:disabled { opacity: .55; cursor: default; }
+button.quietly { border-color: transparent; padding-inline: 0; text-decoration: underline; text-underline-offset: 3px; justify-content: start; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+input, select { font: inherit; color: inherit; width: 100%; min-height: 46px; padding: .5rem .7rem; border: 1.5px solid var(--line); border-radius: 4px; background: var(--white); }
+label { display: grid; gap: .25rem; font-weight: 600; font-size: .95rem; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 1.2rem; align-items: center; }
+fieldset legend { font-weight: 600; font-size: .95rem; padding: 0; }
+fieldset label { display: flex; align-items: center; gap: .5rem; font-weight: 500; min-height: 40px; }
+fieldset input { width: 20px; min-height: 20px; accent-color: var(--green); }
+.error { background: #ffe1cf; border-left: 5px solid var(--orange); padding: .6rem .8rem; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); min-height: 100vh; }
+.pitch { padding: clamp(1.2rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.3rem; justify-content: center; max-width: 760px; margin-left: auto; }
+.pitch h1 { font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(2.3rem, 4.7vw, 4.3rem); line-height: 1.02; letter-spacing: -.01em; color: var(--green); }
+.pitch .code { border-top: 1.5px solid var(--line); padding-top: 1.1rem; }
+.code input { width: 13ch; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.replay { height: 100vh; min-height: 640px; position: sticky; top: 0; display: flex; flex-direction: column; background: var(--deep); }
+.replay svg { flex: 1; min-height: 0; width: 100%; }
+.replay figcaption { color: var(--wall); padding: .6rem 1rem; font-size: .9rem; min-height: 2.6rem; }
+
+.band { padding: clamp(2.6rem, 7vw, 5.5rem) clamp(1.2rem, 6vw, 6rem); }
+.band h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 750; }
+.steps3 { list-style: none; counter-reset: s 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; margin-top: 2rem; }
+.steps3 li { counter-increment: s; border-top: 5px solid var(--green); padding-top: .8rem; }
+.steps3 li::before { content: counter(s); font-family: 'Saira Stencil One'; font-size: 2.2rem; color: var(--orange); line-height: 1; }
+.steps3 h3 { margin: .5rem 0 .4rem; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; background: var(--white); }
+.split .small { margin-top: 1rem; } .split > div > p { margin-top: .9rem; max-width: 44ch; }
+.split dt { font-weight: 700; } .split dd { margin: .2rem 0 1.3rem; max-width: 58ch; }
+.green { background: var(--green); color: var(--wall); } .green a { color: inherit; opacity: .85; font-size: .9rem; white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } caption { text-align: left; font-weight: 700; padding-bottom: .5rem; } thead th { font-size: .95rem; text-align: right; vertical-align: bottom; } tbody th { text-align: left; font-weight: 500; } td { text-align: right; } th, td { padding: .7rem 0 .7rem 1rem; border-top: 1px solid var(--line, #b9c6b8); } tr > :first-child { padding-left: 0; } thead tr > * { border-top: 0; } .us > * { font-weight: 800; font-size: 1.15rem; } table + p { margin-top: 1rem; }
+.facts { list-style: none; display: grid; gap: 1.4rem; } .facts strong { display: block; font-family: 'Saira Stencil One'; font-weight: 400; font-size: 2.3rem; line-height: 1.1; color: var(--white); }
+#open { background: var(--wall); }
+
+.card { background: var(--white); border: 1.5px solid var(--line); border-radius: 6px; padding: 1.1rem 1.2rem; display: grid; gap: .8rem; align-content: start; }
+.card h2 { font-size: 1.25rem; }
+.card.turn { background: var(--green); border-color: var(--green); color: var(--wall); } .card.turn button:not(.primary) { color: var(--wall); border-color: var(--wall); } .card.turn button:not(.primary):hover:not(:disabled) { background: var(--deep); }
+.card.turn h2 { font-size: 1.6rem; }
+.card.warn { border-color: var(--orange); border-width: 2px; }
+
+.board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); grid-template-rows: auto 1fr; min-height: 100vh; }
+.board header { padding: 1.3rem clamp(1.2rem, 4vw, 3.5rem) .4rem; } .board header h1 { font-size: 2rem; margin: .5rem 0 .2rem; }
+.tag { letter-spacing: .08em; background: var(--green); color: var(--wall); padding: .1rem .45rem; border-radius: 3px; margin-right: .5rem; }
+.side { padding: .8rem clamp(1.2rem, 4vw, 3.5rem) 3rem; display: grid; gap: 1.1rem; align-content: start; max-width: 760px; width: 100%; }
+.side > div:empty { display: none; }
+.section { grid-column: 2; grid-row: 1 / 3; background: var(--deep); } .section svg { position: sticky; top: 0; width: 100%; height: 100vh; display: block; }
+.choice { display: grid; gap: .6rem; } .choice button { min-height: 64px; font-size: 1.15rem; }
+.plan ol { list-style: none; margin-top: .7rem; border-top: 1.5px solid var(--line); } .plan h2 { font-size: 1.25rem; }
+.plan li { display: grid; grid-template-columns: 1fr 5.4rem 4rem 7rem; gap: .5rem; align-items: center; padding: .5rem .3rem; border-bottom: 1.5px solid var(--line); font-variant-numeric: tabular-nums; }
+.plan li em, .plan li button { grid-column: 1 / -1; font-style: normal; font-size: .9rem; color: var(--soft); }
+.plan li.done { color: var(--soft); } .plan li.climbing, .plan li.ready:not(.done) { background: #fff0e6; } .plan .state { text-align: right; font-size: .92rem; }
+.tags { display: flex; gap: .25rem; } .tags i, .track i { font-style: normal; font-weight: 750; font-size: .8rem; background: var(--orange); color: var(--ink); min-width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 2px; padding: 0 .2rem; }
+.track { list-style: none; display: grid; gap: .5rem; } .track li { display: grid; grid-template-columns: auto 1fr 8.5rem; gap: .7rem; align-items: center; } progress { width: 100%; height: 10px; accent-color: var(--orange); }
+.verdict { font-size: .9rem; color: var(--soft); max-width: 60ch; min-height: 2.8em; }
+.narrow { max-width: 34rem; margin: 18vh auto; padding: 0 1.2rem; display: grid; gap: 1.2rem; justify-items: start; }
+
+.stairwell .wall { fill: var(--wall); } .stairwell .dado { fill: #c9d6c8; } .stairwell .slab { fill: var(--ink); }
+.stairwell .numeral { font-family: 'Saira Stencil One'; font-size: 27px; fill: var(--green); } .stairwell .name { font-size: 11.5px; font-weight: 650; fill: var(--ink); }
+.stairwell .door { fill: var(--green); }
+.steps { fill: #8fa396; } .rail { stroke: #8fa396; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.flight.plan .steps { fill: var(--green); } .flight.plan .rail { stroke: var(--green); }
+.flight.done .steps { fill: var(--green); } .flight.done .rail { stroke: var(--orange); stroke-width: 4; }
+.person { fill: var(--ink); } .person.resting { opacity: .32; } .person.me { fill: #0c5fd0; } .person .quiet { font-size: 10.5px; font-weight: 700; text-anchor: middle; }
+.bag rect { fill: var(--orange); } .bag .handle { fill: none; stroke: var(--ink); stroke-width: 1.8; } .bag text { font-size: 10.5px; font-weight: 800; text-anchor: middle; fill: var(--ink); }
+
+.poster { max-width: 760px; margin: 0 auto; padding: 2rem 1.2rem; display: grid; gap: 1.5rem; }
+.poster article { background: var(--white); border-top: 26px solid var(--green); border-bottom: 26px solid var(--orange); padding: 2.4rem; display: grid; gap: 1.5rem; }
+.poster h1 { font-family: 'Saira Stencil One'; font-weight: 400; font-size: clamp(2.4rem, 8vw, 4.6rem); color: var(--green); line-height: 1; } .kicker { font-weight: 700; }
+.scan { display: grid; grid-template-columns: 230px 1fr; gap: 1.6rem; align-items: center; } .qr svg { width: 100%; display: block; } .code-big { font-family: 'Saira Stencil One'; font-size: 3rem; letter-spacing: .06em; line-height: 1.2; }
+
+:root.large { font-size: 23px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.prefs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; } .prefs select { width: auto; } .prefs button { gap: .45rem; } .prefs button[aria-pressed=true] { background: var(--green); color: var(--wall); }
+.tall { min-height: 64px; font-size: 1.15rem; } .narrow .tall { width: 100%; }
+.inline { font-size: .95rem; min-height: 32px; display: inline-flex; margin-left: .5rem; }
+.cards { display: grid; gap: 1.1rem; } .cards:empty { display: none; }
+.calm { background: var(--wall2); border-color: var(--wall2); padding-block: .8rem; } .calm .row { gap: 0 1.4rem; }
+.floors { display: grid; grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); gap: .45rem; } .floors button { min-height: 56px; font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: 1.45rem; padding: 0; background: var(--white); }
+details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; color: var(--green); text-decoration: underline; text-underline-offset: 3px; } details[open] { display: grid; gap: .8rem; } details > * + * { margin-top: .7rem; }
+.folk { list-style: none; } .folk li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .2rem 1rem; }
+.buzz { background: #0b1512; color: #f3f6ef; padding: .75rem 1rem .8rem; min-height: 6.1rem; animation: buzz .5s ease-out; } .buzz span { display: block; font-size: .8rem; color: #a9baaf; } .buzz b { color: var(--orange); } .buzz p { font-size: .95rem; }
+@keyframes buzz { 0%, 60% { transform: translateX(0); } 15%, 45% { transform: translateX(-4px); } 30% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .buzz { animation: none; } }
+.replay figcaption { min-height: 4.6rem; } .replay figcaption span { display: block; color: #b9c9bd; font-size: .82rem; }
+
+@media (max-width: 900px) {
+  .hero, .board, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; } .pitch { margin: 0; } .replay { position: static; height: auto; min-height: 0; } .replay svg { flex: none; }
+  .steps3 { grid-template-columns: 1fr; gap: 1.6rem; }
+  .board { grid-template-rows: auto; } .section { grid-column: 1; grid-row: auto; } .section svg { position: static; height: auto; }
+  .plan li { grid-template-columns: 1fr 4.6rem 3.6rem 6rem; } .scan { grid-template-columns: 1fr; } .qr { max-width: 230px; }
+}
+@media print { .noprint { display: none; } body, .poster article { background: #fff; } .poster { padding: 0; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Two Flights: a stair relay for when the elevator is out</title>
+    <meta name="description" content="When a building's elevator is out, neighbours pass groceries up the stairs to people who can't climb, a couple of flights each. No accounts, nothing to install.">
+    <meta name="theme-color" content="#1f4d3f">
+    <meta property="og:title" content="Two Flights">
+    <meta property="og:description" content="Nobody climbs thirteen flights. Everybody climbs two.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+  </head>
+  <body>
+    <div id="root">
+      <main class="narrow">
+        <h1>Nobody climbs thirteen flights. Everybody climbs two.</h1>
+        <p>Two Flights is for the days the elevator is out. A neighbour who can't do the stairs asks for their groceries. Everyone else says which floor they live on and how many flights they can manage. The app finds the relay that asks least of the busiest person, and wakes each phone when it is its turn, even with the screen off.</p>
+        <p>Every phone works out the relay. A Postgres function on AWS Amplify checks each plan and refuses any that is unfair, out of date or impossible. Door numbers are shown only to the person who asked and the neighbour who reaches their door.</p>
+        <noscript><p>The board needs JavaScript.</p></noscript>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

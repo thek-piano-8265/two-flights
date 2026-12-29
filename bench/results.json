@@ -1,0 +1,289 @@
+{
+ "seed": 1,
+ "runs": 3000,
+ "unproven": 2,
+ "results": [
+  {
+   "setting": "Base case",
+   "buildings": 3000,
+   "compared": 1407,
+   "ways": {
+    "alone": {
+     "stuckPct": 0,
+     "busiest": 9.46,
+     "everyone": 9.46,
+     "people": 1
+    },
+    "first": {
+     "stuckPct": 0.1,
+     "busiest": 11.57,
+     "everyone": 11.57,
+     "people": 1
+    },
+    "hand": {
+     "stuckPct": 53.1,
+     "busiest": 3.75,
+     "everyone": 12.41,
+     "people": 4.58
+    },
+    "app": {
+     "stuckPct": 42.8,
+     "busiest": 2.35,
+     "everyone": 10.26,
+     "people": 5.2
+    }
+   },
+   "knocking": {
+    "hand": {
+     "stuckPct": 19.4,
+     "knocks": 1.56
+    },
+    "app": {
+     "stuckPct": 16.8,
+     "knocks": 0.84
+    }
+   },
+   "firstOverLimitPct": 98.9,
+   "appLighterPct": 85.9,
+   "samePct": 14.1,
+   "appHeavierPct": 0,
+   "handUpAppStuckPct": 0,
+   "appUpHandStuckPct": 10.3
+  },
+  {
+   "setting": "First person called never comes",
+   "buildings": 3000,
+   "compared": 820,
+   "ways": {
+    "alone": {
+     "stuckPct": 0,
+     "busiest": 9.11,
+     "everyone": 9.11,
+     "people": 1
+    },
+    "first": {
+     "stuckPct": 0.3,
+     "busiest": 10.82,
+     "everyone": 10.82,
+     "people": 1
+    },
+    "hand": {
+     "stuckPct": 70.4,
+     "busiest": 3.72,
+     "everyone": 11.46,
+     "people": 4.27
+    },
+    "app": {
+     "stuckPct": 66,
+     "busiest": 2.68,
+     "everyone": 9.81,
+     "people": 4.49
+    }
+   },
+   "knocking": {
+    "hand": {
+     "stuckPct": 33.1,
+     "knocks": 1.96
+    },
+    "app": {
+     "stuckPct": 33.3,
+     "knocks": 1.32
+    }
+   },
+   "firstOverLimitPct": 99.2,
+   "appLighterPct": 72.9,
+   "samePct": 25.1,
+   "appHeavierPct": 2,
+   "handUpAppStuckPct": 2.3,
+   "appUpHandStuckPct": 6.6
+  },
+  {
+   "setting": "Few answer (20%)",
+   "buildings": 3000,
+   "compared": 465,
+   "ways": {
+    "alone": {
+     "stuckPct": 0,
+     "busiest": 7.78,
+     "everyone": 7.78,
+     "people": 1
+    },
+    "first": {
+     "stuckPct": 2,
+     "busiest": 8.84,
+     "everyone": 8.84,
+     "people": 1
+    },
+    "hand": {
+     "stuckPct": 84.5,
+     "busiest": 3.69,
+     "everyone": 8.94,
+     "people": 3.16
+    },
+    "app": {
+     "stuckPct": 80.5,
+     "busiest": 2.9,
+     "everyone": 8.28,
+     "people": 3.5
+    }
+   },
+   "knocking": {
+    "hand": {
+     "stuckPct": 63.6,
+     "knocks": 2.58
+    },
+    "app": {
+     "stuckPct": 62.6,
+     "knocks": 1.71
+    }
+   },
+   "firstOverLimitPct": 99,
+   "appLighterPct": 60.9,
+   "samePct": 39.1,
+   "appHeavierPct": 0,
+   "handUpAppStuckPct": 0,
+   "appUpHandStuckPct": 4
+  },
+  {
+   "setting": "Many answer (60%)",
+   "buildings": 3000,
+   "compared": 2308,
+   "ways": {
+    "alone": {
+     "stuckPct": 0,
+     "busiest": 10.82,
+     "everyone": 10.82,
+     "people": 1
+    },
+    "first": {
+     "stuckPct": 0,
+     "busiest": 13.83,
+     "everyone": 13.83,
+     "people": 1
+    },
+    "hand": {
+     "stuckPct": 23.1,
+     "busiest": 3.77,
+     "everyone": 15.1,
+     "people": 5.72
+    },
+    "app": {
+     "stuckPct": 14,
+     "busiest": 1.94,
+     "everyone": 11.71,
+     "people": 7.15
+    }
+   },
+   "knocking": {
+    "hand": {
+     "stuckPct": 3.2,
+     "knocks": 0.5
+    },
+    "app": {
+     "stuckPct": 1.6,
+     "knocks": 0.22
+    }
+   },
+   "firstOverLimitPct": 99,
+   "appLighterPct": 93.3,
+   "samePct": 6.7,
+   "appHeavierPct": 0,
+   "handUpAppStuckPct": 0,
+   "appUpHandStuckPct": 9.1
+  },
+  {
+   "setting": "Half of them will not scan a sign",
+   "buildings": 3000,
+   "compared": 488,
+   "ways": {
+    "alone": {
+     "stuckPct": 0,
+     "busiest": 7.96,
+     "everyone": 7.96,
+     "people": 1
+    },
+    "first": {
+     "stuckPct": 0.1,
+     "busiest": 9.59,
+     "everyone": 9.59,
+     "people": 1
+    },
+    "hand": {
+     "stuckPct": 55,
+     "busiest": 3.7,
+     "everyone": 9.92,
+     "people": 3.62
+    },
+    "app": {
+     "stuckPct": 83.1,
+     "busiest": 2.88,
+     "everyone": 8.57,
+     "people": 3.61
+    }
+   },
+   "knocking": {
+    "hand": {
+     "stuckPct": 19.8,
+     "knocks": 1.64
+    },
+    "app": {
+     "stuckPct": 53.1,
+     "knocks": 2
+    }
+   },
+   "firstOverLimitPct": 99,
+   "appLighterPct": 63.7,
+   "samePct": 34.2,
+   "appHeavierPct": 2,
+   "handUpAppStuckPct": 28.7,
+   "appUpHandStuckPct": 0.7
+  },
+  {
+   "setting": "Low buildings (4 to 6 floors)",
+   "buildings": 3000,
+   "compared": 1889,
+   "ways": {
+    "alone": {
+     "stuckPct": 0,
+     "busiest": 3.89,
+     "everyone": 3.89,
+     "people": 1
+    },
+    "first": {
+     "stuckPct": 1.9,
+     "busiest": 4.81,
+     "everyone": 4.81,
+     "people": 1
+    },
+    "hand": {
+     "stuckPct": 37,
+     "busiest": 2.98,
+     "everyone": 4.75,
+     "people": 1.93
+    },
+    "app": {
+     "stuckPct": 34.6,
+     "busiest": 2.08,
+     "everyone": 4.3,
+     "people": 2.54
+    }
+   },
+   "knocking": {
+    "hand": {
+     "stuckPct": 10.2,
+     "knocks": 0.76
+    },
+    "app": {
+     "stuckPct": 11.7,
+     "knocks": 0.55
+    }
+   },
+   "firstOverLimitPct": 80.1,
+   "appLighterPct": 61.9,
+   "samePct": 38.1,
+   "appHeavierPct": 0,
+   "handUpAppStuckPct": 0,
+   "appUpHandStuckPct": 2.5
+  }
+ ]
+}

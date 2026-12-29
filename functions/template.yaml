@@ -1,0 +1,73 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Two Flights - wakes phones whose screens are off. Deploy after the app; see README.
+
+Parameters:
+  BackendUrl: { Type: String }
+  BranchArn: { Type: String }
+  AppOrigin: { Type: String }
+  VapidPublic: { Type: String }
+  VapidPrivate: { Type: String, NoEcho: true }
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    Architectures: [arm64]
+    Handler: index.handler
+    MemorySize: 256
+
+Resources:
+  Queue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 180            # six times the worker's timeout
+      MessageRetentionPeriod: 3600      # a call that is an hour old helps nobody
+      ReceiveMessageWaitTimeSeconds: 20
+
+  # The public end. It may put a message in the queue and nothing else.
+  Bell:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/bell/
+      Timeout: 5
+      Environment: { Variables: { QUEUE_URL: !Ref Queue } }
+      Policies: [{ SQSSendMessagePolicy: { QueueName: !GetAtt Queue.QueueName } }]
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: [!Ref AppOrigin]
+          AllowMethods: [POST]
+          AllowHeaders: [content-type]
+
+  # The private end. No URL. It holds the only permission to act as service_role.
+  Wake:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: dist/wake/
+      Timeout: 30
+      Environment:
+        Variables:
+          AMPLIFY_BACKEND_URL: !Ref BackendUrl
+          APP_ORIGIN: !Ref AppOrigin
+          QUEUE_URL: !Ref Queue
+          VAPID_PUBLIC: !Ref VapidPublic
+          VAPID_PRIVATE: !Ref VapidPrivate
+      Policies:
+        - SQSSendMessagePolicy: { QueueName: !GetAtt Queue.QueueName }
+        - Statement: [{ Effect: Allow, Action: amplifygen3:Connect, Resource: !Ref BranchArn }]
+      Events:
+        Look:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt Queue.Arn
+            BatchSize: 10
+            FunctionResponseTypes: [ReportBatchItemFailures]
+            ScalingConfig: { MaximumConcurrency: 2 }
+        # Wipes boards nobody closed. It also means the backend is used every day:
+        # the free plan pauses one that sits unused for a week, and a request can't resume it.
+        Daily:
+          Type: ScheduleV2
+          Properties: { ScheduleExpression: rate(1 day) }
+
+Outputs:
+  BellUrl: { Value: !GetAtt BellUrl.FunctionUrl }
