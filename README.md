@@ -2,7 +2,7 @@
 
 **When the elevator is out, a building passes groceries up the stairs, a couple of flights each. Your phone wakes when it's your turn.**
 
-[Live app](https://two-flights.amplify.app)
+[Live app](https://two-flights.amplify.app) · [Demo video](https://youtu.be/MAmGskmEwqE)
 
 A neighbour who can't do the stairs asks for their bags. Everyone else says which floor they live on and what they can manage. Two Flights finds the relay that asks least of the busiest person, buzzes each phone in turn, and works it out again when somebody doesn't come.
 
@@ -158,7 +158,7 @@ aws amplifygen3 var set VITE_VAPID_PUBLIC <the public key> --env production
 aws amplifygen3 deploy --env production
 ```
 
-Do this for one environment only. An idle SQS trigger polls all month, which I put at roughly 650,000 of the million free requests, so a second copy would go over. If you leave the functions out, set the repository variables `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY` instead, and `daily-sweep.yml` does the daily clean-up. Both are public values.
+Do this for one environment only. An idle SQS trigger polls all month, which I put at roughly 650,000 of the million free requests, so a second copy would go over. If you leave the functions out, set the repository variables `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY` instead, copy `ci/daily-sweep.yml` into `.github/workflows/`, and it does the daily clean-up. Both are public values.
 
 ## Where things are
 

@@ -1,0 +1,20 @@
+name: daily sweep
+# Only needed if functions/template.yaml isn't deployed: there, EventBridge Scheduler does the same once a day.
+# Without the two repository variables this does nothing.
+# Wipes names and doors from boards that ran out without anyone closing them.
+# It also means the backend is used every day. The free plan pauses one that sits unused for a week.
+on:
+  schedule: [{ cron: '17 9 * * *' }]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  sweep:
+    if: vars.AMPLIFY_BACKEND_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          URL: ${{ vars.AMPLIFY_BACKEND_URL }}
+          KEY: ${{ vars.AMPLIFY_BACKEND_PUBLISHABLE_KEY }}
+        run: |
+          curl --fail-with-body --retry 4 --retry-all-errors --max-time 30 \
+            -X POST "$URL/rest/rpc/sweep" -H "apikey: $KEY" -H 'content-type: application/json' -d '{}'
